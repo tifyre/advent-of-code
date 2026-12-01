@@ -16,7 +16,3 @@ def main(input_path: str) -> tuple[int | str, int | str]:
     p2 = prod(map(int, ids[-3:]))
 
     return p1, p2
-
-
-if __name__ == "__main__":
-    main()
