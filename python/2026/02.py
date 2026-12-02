@@ -2,18 +2,15 @@
 # Day 2: Fulminating Farmland
 
 
-def calculate_distance(iter, pattern="roygbv"):
+def calculate_distance(instructions, pattern="roygbv"):
     distance = 0
 
-    for i, pos in enumerate(iter[:-1]):
-        next = iter[i+1]
+    for i, pos in enumerate(instructions[:-1]):
+        next = instructions[i+1]
         pos_idx = pattern.index(pos)
         next_idx = pattern.index(next)
 
-        if next_idx > pos_idx:
-            distance += next_idx - pos_idx
-        else:
-            distance += (len(pattern) - pos_idx) + next_idx
+        distance += (next_idx - pos_idx) % len(pattern) or len(pattern)
 
     return distance
 
