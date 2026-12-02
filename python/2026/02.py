@@ -3,17 +3,19 @@
 
 
 def calculate_distance(iter, pattern="roygbv"):
-    p1 = 0
-    for i, p in enumerate(iter[:-1]):
-        t = iter[i+1]
-        pi = pattern.index(p)
-        ti = pattern.index(t)
+    distance = 0
 
-        if ti > pi:
-            p1 += ti - pi
+    for i, pos in enumerate(iter[:-1]):
+        next = iter[i+1]
+        pos_idx = pattern.index(pos)
+        next_idx = pattern.index(next)
+
+        if next_idx > pos_idx:
+            distance += next_idx - pos_idx
         else:
-            p1 += (len(pattern) - pi) + ti
-    return p1
+            distance += (len(pattern) - pos_idx) + next_idx
+
+    return distance
 
 
 def main(input_path: str) -> tuple[int | str, int | str]:
