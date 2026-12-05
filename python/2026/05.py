@@ -33,11 +33,26 @@ def part_one(data):
     return sum(set(values))
 
 
+def part_two(data):
+    visited = ["0"]
+    queue = ["0"]
+
+    while queue:
+        val = queue.pop(0)
+        for button in data:
+            new_val = press_button(button, val)
+            if len(new_val) <= 4 and new_val not in visited:
+                visited.append(new_val)
+                queue.append(new_val)
+
+    return sum(map(int, visited))
+
+
 def main(input_path: str) -> tuple[int | str, int | str]:
     with open(input_path) as f:
         data = f.read().split()
 
     p1 = part_one(data)
-    p2 = None
+    p2 = part_two(data)
 
     return p1, p2
